@@ -1,0 +1,27 @@
+[Unit]
+Description=Playlist Rotator API Service
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/srv/playlist-rotator
+Environment=PATH=/srv/playlist-rotator/.venv/bin
+ExecStart=/srv/playlist-rotator/.venv/bin/python app_production.py
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+# Security settings
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/playlist-rotator
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

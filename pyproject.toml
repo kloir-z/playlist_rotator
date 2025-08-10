@@ -1,0 +1,15 @@
+[project]
+name = "playlist-rotator"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "flask==2.3.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==7.4.3",
+    "pytest-cov==4.1.0",
+    "pytest-flask==1.3.0",
+]
